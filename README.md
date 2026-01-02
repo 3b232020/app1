@@ -64,3 +64,73 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+# 定義了哪些命名空間(name space)，命名空間的基底目錄各為何？
+|命名空間               | 基底目錄           |
+|App\                  | app/               |
+|Database\Factories\   | database/factories |
+|Database\Seeders\     | database/seeders/  |
+|Tests\                | tests/             |
+
+# 必需(require)的套件&版本，以及專案開發過程必需(require-dev)的套件&版本
+
+## 必需套件 (require):
+|套件                  |版本
+|php                   |^8.2
+|laravel/framework     |^12.0
+|laravel/tinker        |^2.10.1
+
+## 開發套件 (require-dev):
+|套件                 |版本
+|fakerphp/faker       | ^1.23       
+|laravel/pail         | ^1.2.2       
+|laravel/pint         | ^1.24        
+|laravel/sail         | ^1.41       
+|mockery/mockery      | ^1.6         
+|nunomaduro/collision | ^8.6        
+|phpunit/phpunit      | ^11.5.3      
+
+# laravel/framework 和 guzzlehttp/guzzle 套件在專案中的位置
+|套件名稱               | 專案中的位置                         
+| laravel/framework    | vendor/laravel/framework/           
+| guzzlehttp/guzzle    | vendor/guzzlehttp/guzzle/           
+
+# 在composer.lock檔案當中packages 區域的位置&套件資訊。
+
+## 1.laravel/framework 
+版本：v12.39.0
+來源 URL：https://github.com/laravel/framework.git
+相依套件 （部分）
+doctrine/inflector
+nesbot/carbon
+symfony/console
+symfony/http-foundation
+
+## 2.guzzlehttp/guzzle
+版本：v7.10.0  
+來源 URL：https://github.com/guzzle/guzzle.git 
+相依套件 （部分）
+guzzlehttp/promises
+guzzlehttp/psr7
+psr/http-client
+
+# laravel/framework及 guzzlehttp/guzzle兩個套件定義了哪些命名空間(name space)，命名空間的基底目錄各為何？
+
+## laravel/framework
+命名空間：Illuminate
+基底目錄：vendor/guzzlehttp/guzzle/src/
+
+## guzzlehttp/guzzle
+命名空間：GuzzleHttp
+基底目錄：vendor/guzzlehttp/guzzle/src/
+
+# 請開啟專案當中的Controller類別，位於/app/HTTP/Controllers/Controller.php，請說出此類別在怎樣的namespace
+命名空間：App\Providers
+
+# 上述Controller 類別使用(use)了哪些其他類別，找出這些類別在那個套件、以及它們的程式碼
+
+|使用的類別                                            |來源套件           |實際位置
+|Illuminate\Foundation\Auth\Access\AuthorizesRequests |laravel/framework |vendor/laravel/framework/src/Illuminate/Foundation/Auth/Access/
+|Illuminate\Foundation\Validation\ValidatesRequests   |laravel/framework |vendor/laravel/framework/src/Illuminate/Foundation/Validation/
+|Illuminate\Routing\Controller                        |laravel/framework |vendor/laravel/framework/src/Illuminate/Routing/Controller.php
